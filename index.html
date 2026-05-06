@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>彩色贪吃蛇</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="game-container">
+            <div class="header">
+                <h1>彩色贪吃蛇</h1>
+            </div>
+            <div class="info-panel">
+                <div class="score">分数: <span id="score">0</span></div>
+                <div class="high-score">最高分: <span id="high-score">0</span></div>
+                <div class="level">等级: <span id="level">1</span></div>
+            </div>
+            <canvas id="game-canvas" width="600" height="400"></canvas>
+            <div class="controls">
+                <button id="start-btn" class="btn btn-start">开始游戏</button>
+                <button id="pause-btn" class="btn btn-pause" disabled>暂停</button>
+                <button id="restart-btn" class="btn btn-restart">重新开始</button>
+            </div>
+            <div class="settings">
+                <button id="bg-btn" class="btn btn-bg">设置背景</button>
+                <button id="reset-bg-btn" class="btn btn-reset-bg">重置背景</button>
+                <input type="file" id="bg-input" accept="image/*" hidden>
+            </div>
+            <div class="instructions">
+                <p>使用 <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> 或 <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 控制方向</p>
+                <p>按 <kbd>空格</kbd> 开始游戏/暂停/继续 | <kbd>R</kbd> 重新开始 | <kbd>M</kbd> 静音</p>
+            </div>
+            <div class="audio-control">
+                <button id="mute-btn" class="btn btn-mute">静音</button>
+                <div class="bgm-selector">
+                    <label for="bgm-select">背景音乐:</label>
+                    <select id="bgm-select">
+                        <option value="0">轻松旋律</option>
+                        <option value="1">欢快节奏</option>
+                        <option value="2">宁静夜晚</option>
+                        <option value="3">动感节拍</option>
+                        <option value="4">梦幻之音</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="leaderboard-container">
+            <h2>排行榜</h2>
+            <ul id="leaderboard-list">
+                <li>暂无记录</li>
+            </ul>
+        </div>
+    </div>
+    <div id="game-over-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>游戏结束</h2>
+            <p class="final-score">得分: <span id="modal-score">0</span></p>
+            <form id="name-form">
+                <label for="player-name">输入你的名称:</label>
+                <input type="text" id="player-name" list="name-list" placeholder="输入或选择名称" maxlength="20" autocomplete="off">
+                <datalist id="name-list"></datalist>
+                <button type="submit" class="btn btn-start">提交</button>
+            </form>
+        </div>
+    </div>
+    <script type="module" src="js/game.js"></script>
+</body>
+</html>
